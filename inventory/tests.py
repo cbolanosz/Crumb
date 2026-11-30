@@ -1041,6 +1041,7 @@ class IngredientEditViewTests(TestCase):
                 'current_quantity': '5.00',
                 'expiration_date': '2026-12-31',
                 'expiration_warning_days': '5',
+                'minimum_stock_threshold': '2.00',
             },
         )
 

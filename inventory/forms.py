@@ -23,6 +23,21 @@ class IngredientForm(forms.ModelForm):
         ),
     )
 
+    minimum_stock_threshold = forms.DecimalField(
+        required=False,
+        min_value=Decimal('0.01'),
+        max_digits=10,
+        decimal_places=2,
+        label='Low-stock threshold',
+        help_text=(
+            'Alert when the quantity drops below this amount. '
+            'Leave blank to remove the threshold.'
+        ),
+        widget=forms.NumberInput(
+            attrs={'class': 'form-control', 'min': '0.01', 'step': '0.01'}
+        ),
+    )
+
     class Meta:
         model = Ingredient
         fields = [
@@ -63,6 +78,9 @@ class IngredientForm(forms.ModelForm):
             else:
                 self.initial['expiration_warning_days'] = (
                     configuration.expiration_warning_days
+                )
+                self.initial['minimum_stock_threshold'] = (
+                    configuration.minimum_stock_threshold
                 )
 
     def clean_name(self):

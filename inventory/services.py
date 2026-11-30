@@ -119,6 +119,7 @@ def register_ingredient(
     current_quantity,
     expiration_date,
     expiration_warning_days=None,
+    minimum_stock_threshold=None,
     barcode_value='',
 ):
     """FR01 - register a new ingredient under the given bakery.
@@ -155,6 +156,10 @@ def register_ingredient(
             ingredient=existing,
             expiration_warning_days=expiration_warning_days,
         )
+        configure_low_stock_threshold(
+            ingredient=existing,
+            minimum_stock_threshold=minimum_stock_threshold,
+        )
         if barcode_value:
             _link_barcode(ingredient=existing, barcode_value=barcode_value)
         return existing
@@ -169,6 +174,10 @@ def register_ingredient(
     configure_expiration_alert(
         ingredient=ingredient,
         expiration_warning_days=expiration_warning_days,
+    )
+    configure_low_stock_threshold(
+        ingredient=ingredient,
+        minimum_stock_threshold=minimum_stock_threshold,
     )
     if barcode_value:
         _link_barcode(ingredient=ingredient, barcode_value=barcode_value)
@@ -224,6 +233,7 @@ def update_ingredient(
     current_quantity,
     expiration_date,
     expiration_warning_days=None,
+    minimum_stock_threshold=None,
 ):
     """FR03 - edit an existing ingredient."""
     ingredient.name = name
@@ -242,6 +252,10 @@ def update_ingredient(
     configure_expiration_alert(
         ingredient=ingredient,
         expiration_warning_days=expiration_warning_days,
+    )
+    configure_low_stock_threshold(
+        ingredient=ingredient,
+        minimum_stock_threshold=minimum_stock_threshold,
     )
     return ingredient
 
